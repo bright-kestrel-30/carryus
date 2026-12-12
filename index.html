@@ -2346,7 +2346,7 @@ try{parent.postMessage({type:'wb-ready'},'*');}catch(e){}})();</wb-script><wb-sc
  });
  document.addEventListener('toggle',e=>{if(e.target.matches('dialog[open]')&&!reduced.matches)e.target.animate([{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:290,easing:'cubic-bezier(.18,.84,.25,1)'})},true)
 })();
-</wb-script></body></html></script>
+</wb-script><style>canvas,svg{transition:opacity .28s ease}</style><wb-script>document.addEventListener('click',function(e){var t=e.target.closest('[data-code],[data-index],.idx-card,.index-card');if(!t)return;document.querySelectorAll('canvas,svg').forEach(function(c){c.style.opacity='0.15';setTimeout(function(){c.style.opacity='1'},180)})},true)</wb-script></body></html></script>
 
 <!-- 国家队跟踪 · tracker -->
 <script type="text/plain" id="source-tracker"><!doctype html>
