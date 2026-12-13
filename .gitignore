@@ -1,0 +1,60 @@
+# MarketPulse · 市场脉搏 — .gitignore
+
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 编辑器 / IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- Python 构建 ----
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Node（本地工具链，如有） ----
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ---- 构建与临时产物 ----
+dist/
+build/
+out/
+.cache/
+*.log
+*.tmp
+*.bak
+
+# ---- 环境与密钥（切勿提交） ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ---- 本地解压的源码工作副本 ----
+# 仓库根目录的 MarketPulse-最新源文件.zip 为正式归档；
+# 本地解压目录不重复提交。
+MarketPulse-最新源文件/
+
+# ---- iOS App 开发（路线图：上线苹果商城） ----
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.dSYM.zip
+Pods/
+
+# 注意：index.html 是线上应用构建产物，CNAME 是自定义域名配置，
+# 两者都必须保留在仓库中，不要加入忽略列表。
