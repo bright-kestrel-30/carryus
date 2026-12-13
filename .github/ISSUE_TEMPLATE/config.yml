@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/bright-kestrel-30/carryus/tree/main/docs
+    about: Read the user guide, architecture notes, and roadmap first.
+  - name: Live App
+    url: https://carryus.ccwu.cc
+    about: Open the MarketPulse workstation.
