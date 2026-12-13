@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          set -e
+          for f in index.html CNAME README.md LICENSE CHANGELOG.md CONTRIBUTING.md .gitignore docs/README.md docs/usage.md docs/architecture.md docs/screenshots.md docs/roadmap.md .github/ISSUE_TEMPLATE/bug_report.yml .github/ISSUE_TEMPLATE/feature_request.yml .github/pull_request_template.md; do
+            if [ ! -f "$f" ]; then
+              echo "Missing required file: $f"
+              exit 1
+            fi
+            echo "OK: $f"
+          done
+
+      - name: Check custom domain and live app entry
+        run: |
+          set -e
+          grep -qx "carryus.ccwu.cc" CNAME
+          test -s index.html
+          grep -qi "<html" index.html
+          echo "CNAME and index.html look good."
+
+      - name: Check local Markdown links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          root = os.getcwd()
+          broken = []
+          for dirpath, dirnames, filenames in os.walk(root):
+              if '.git' in dirpath:
+                  continue
+              for name in filenames:
+                  if not name.endswith('.md'):
+                      continue
+                  path = os.path.join(dirpath, name)
+                  text = open(path, encoding='utf-8').read()
+                  text = re.sub(r'```.*?```', '', text, flags=re.S)
+                  text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+                  for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', text):
+                      target = target.strip().split('#')[0]
+                      if not target or target.startswith(('http://', 'https://', 'mailto:')):
+                          continue
+                      dest = os.path.normpath(os.path.join(dirpath, target))
+                      if not os.path.exists(dest):
+                          broken.append(f"{os.path.relpath(path, root)} -> {target}")
+          if broken:
+              print("Broken local links:")
+              print("\n".join(broken))
+              sys.exit(1)
+          print("All local Markdown links resolve.")
+          PY
