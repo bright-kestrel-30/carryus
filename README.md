@@ -39,6 +39,12 @@ The home screen is an "intelligent workstation" layout: brand and tool navigatio
 
 See [docs/screenshots.md](docs/screenshots.md) for screenshot guidelines, naming conventions, and per-screen descriptions.
 
+| Home | Market Board |
+| --- | --- |
+| ![Home](screenshots/home.png) | ![Market Board](screenshots/market-board.png) |
+| **National Team ETF Tracker** | **K-Line Training** |
+| ![National Team ETF Tracker](screenshots/etf-tracker.png) | ![K-Line Training](screenshots/kline-training.png) |
+
 ## 🚀 Quick Start
 
 ### Use it online (recommended)
